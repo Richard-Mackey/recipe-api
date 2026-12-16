@@ -454,8 +454,7 @@ public class RecipeControllerTest {
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.errorCode").value("VALIDATION_FAILED"))
         .andExpect(
-            jsonPath("$.fieldErrors.instructions")
-                .value("Instructions must be between 1-5000 characters"));
+            jsonPath("$.fieldErrors.instructions").value("Instructions cannot be left empty"));
 
     // verify
     verify(recipeService, never()).createRecipe(any(Recipe.class));

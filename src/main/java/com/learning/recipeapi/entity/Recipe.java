@@ -18,19 +18,19 @@ public class Recipe {
   private Integer id;
 
   @NotBlank(message = "Recipe name cannot be left empty")
-  @Size(min = 1, max = 100, message = "Recipe name must be between 1-100 characters")
+  @Size(max = 100, message = "Recipe name must be between 1-100 characters")
   @Column(nullable = false)
   private String name;
 
   private String description;
 
   @NotBlank(message = "Ingredients text cannot be left empty")
-  @Size(min = 1, max = 1000, message = "Ingredients must be between 1-1000 characters")
+  @Size(max = 1000, message = "Ingredients must be between 1-1000 characters")
   @Column(name = "ingredients_text", columnDefinition = "TEXT")
   private String ingredientsText;
 
   @NotBlank(message = "Instructions cannot be left empty")
-  @Size(min = 1, max = 5000, message = "Instructions must be between 1-5000 characters")
+  @Size(max = 5000, message = "Instructions must be between 1-5000 characters")
   @Column(columnDefinition = "TEXT")
   private String instructions;
 
