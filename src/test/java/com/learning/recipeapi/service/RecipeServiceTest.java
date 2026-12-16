@@ -8,6 +8,7 @@ import com.learning.recipeapi.exception.InvalidPrepTimeException;
 import com.learning.recipeapi.exception.RecipeNotFoundException;
 import com.learning.recipeapi.repository.RecipeRepository;
 import com.learning.recipeapi.repository.UserRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -39,6 +40,12 @@ public class RecipeServiceTest {
   @Mock private UserRepository userRepository;
 
   @InjectMocks private RecipeService recipeService;
+
+  // SecurityContextHolder is per thread, so clear the fake login between tests
+  @AfterEach
+  void clearSecurityContext() {
+    SecurityContextHolder.clearContext();
+  }
 
   // Helper method
   private Recipe createRecipe(
