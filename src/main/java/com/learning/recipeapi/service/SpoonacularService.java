@@ -58,7 +58,7 @@ public class SpoonacularService {
 
   public SpoonacularSearchResponse searchRecipes(String query, Integer number) {
     String url =
-        UriComponentsBuilder.fromHttpUrl(baseUrl + "/recipes/complexSearch")
+        UriComponentsBuilder.fromUriString(baseUrl + "/recipes/complexSearch")
             .queryParam("apiKey", apiKey)
             .queryParam("query", query)
             .queryParam("number", number)
@@ -69,7 +69,7 @@ public class SpoonacularService {
 
   public SpoonacularRecipeDetailDTO getRecipeInformation(Integer spoonacularId) {
     String url =
-        UriComponentsBuilder.fromHttpUrl(baseUrl + "/recipes/" + spoonacularId + "/information")
+        UriComponentsBuilder.fromUriString(baseUrl + "/recipes/" + spoonacularId + "/information")
             .queryParam("apiKey", apiKey)
             .toUriString();
 
