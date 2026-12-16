@@ -87,8 +87,13 @@ public class RecipeServiceTest {
     Pageable pageable = PageRequest.of(0, 10);
     Page<Recipe> mockRecipePage = new PageImpl<>(mockRecipe, pageable, mockRecipe.size());
 
+    User testUser = createTestUser();
+
     // Mock
-    when(recipeRepository.findAll(pageable)).thenReturn(mockRecipePage);
+    mockAuthenticatedUser("testuser");
+    when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(testUser));
+    when(recipeRepository.findPublicAndUserSpoonacularRecipes(testUser.getId(), pageable))
+        .thenReturn(mockRecipePage);
 
     // Act
     Page<Recipe> result = recipeService.getAllRecipes(pageable);
@@ -98,7 +103,8 @@ public class RecipeServiceTest {
     assertEquals(0, result.getNumber()); // page number
     assertEquals(2, result.getTotalElements()); // total items
     // Verify
-    verify(recipeRepository, times(1)).findAll(pageable);
+    verify(recipeRepository, times(1))
+        .findPublicAndUserSpoonacularRecipes(testUser.getId(), pageable);
   }
 
   @Test
